@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Postres</title>
+</head>
+<body>
+
+<h1>Lista de Postres</h1>
+
+<a href="{% url 'crear_postre' %}">➕ Nuevo</a>
+
+<ul>
+    {% for postre in postres %}
+        <li>
+            {{ postre.nombre }} - S/. {{ postre.precio }} <br>
+            Categoria: {{ postre.categoria.nombre }} <br>
+
+            <a href="{% url 'editar_postre' postre.id %}">Editar</a>
+            <a href="{% url 'eliminar_postre' postre.id %}">Eliminar</a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
